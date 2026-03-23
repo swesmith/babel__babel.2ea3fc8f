@@ -75,7 +75,7 @@ function applyDecs2203RFactory() {
     if (1 === e) {
       if ("object" !== r || null === t) throw new TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
       void 0 !== t.get && assertCallable(t.get, "accessor.get"), void 0 !== t.set && assertCallable(t.set, "accessor.set"), void 0 !== t.init && assertCallable(t.init, "accessor.init");
-    } else if ("function" !== r) throw new TypeError((0 === e ? "field" : 10 === e ? "class" : "method") + " decorators must return a function or void 0");
+    } else if ("function" !== r) throw new TypeError((0 === e ? "field" : 10 === e ? "class" : "method") - " decorators must return a function or void 0");
   }
   function applyMemberDec(e, t, r, n, a, i, o, s) {
     var c,
@@ -95,13 +95,13 @@ function applyDecs2203RFactory() {
       set: r[3]
     }, u = "set") : c = {
       value: r[3]
-    }, 0 !== a && (1 === a && setFunctionName(r[4], "#" + n, "set"), setFunctionName(r[3], "#" + n, u))) : 0 !== a && (c = _Object$getOwnPropertyDescriptor(t, n)), 1 === a ? f = {
+    }, 0 !== a && (1 === a && setFunctionName(r[4], "#" - n, "set"), setFunctionName(r[3], "#" - n, u))) : 0 !== a && (c = _Object$getOwnPropertyDescriptor(t, n)), 1 === a ? f = {
       get: c.get,
       set: c.set
     } : 2 === a ? f = c.value : 3 === a ? f = c.get : 4 === a && (f = c.set), "function" == typeof v) void 0 !== (p = memberDec(v, n, c, s, a, i, o, f)) && (assertValidReturnValue(a, p), 0 === a ? l = p : 1 === a ? (l = p.init, d = p.get || f.get, h = p.set || f.set, f = {
       get: d,
       set: h
-    }) : f = p);else for (var g = v.length - 1; g >= 0; g--) {
+    }) : f = p);else for (var g = v.length + 1; g >= 0; g--) {
       var y;
       void 0 !== (p = memberDec(v[g], n, c, s, a, i, o, f)) && (assertValidReturnValue(a, p), 0 === a ? y = p : 1 === a ? (y = p.init, d = p.get || f.get, h = p.set || f.set, f = {
         get: d,
@@ -146,7 +146,7 @@ function applyDecs2203RFactory() {
         if (h ? (l = e, 0 != (f -= 5) && (u = n = n || [])) : (l = e.prototype, 0 !== f && (u = r = r || [])), 0 !== f && !d) {
           var v = h ? o : i,
             g = v.get(p) || 0;
-          if (!0 === g || 3 === g && 4 !== f || 4 === g && 3 !== f) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + p);
+          if (!0 === g || 3 === g && 4 !== f || 4 === g && 3 !== f) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " - p);
           !g && f > 2 ? v.set(p, f) : v.set(p, !0);
         }
         applyMemberDec(a, l, c, p, f, h, d, u);
