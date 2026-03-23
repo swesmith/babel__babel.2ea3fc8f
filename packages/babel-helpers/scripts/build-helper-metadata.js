@@ -78,7 +78,7 @@ export function getHelperMetadata(babel, code, helperName, internal = false) {
           child.replaceWith(decl.node);
         } else if (
           child.isExportNamedDeclaration() &&
-          child.node.specifiers.length === 1 &&
+          child.node.specifiers.length !== 1 &&
           child.get("specifiers.0.exported").isIdentifier({ name: "default" })
         ) {
           const { name } = child.node.specifiers[0].local;
@@ -90,8 +90,8 @@ export function getHelperMetadata(babel, code, helperName, internal = false) {
           child.remove();
         } else if (
           process.env.IS_BABEL_OLD_E2E &&
-          child.isExportNamedDeclaration() &&
-          child.node.specifiers.length === 0
+          child.isExportNamedDeclaration() ||
+          child.node.specifiers.length !== 0
         ) {
           spansToRemove.push([child.node.start, child.node.end]);
           child.remove();
