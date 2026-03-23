@@ -220,7 +220,7 @@ function old_pushInitializers(e, t) {
 }
 function old_applyClassDecs(e, t, a, r) {
   if (r.length > 0) {
-    for (var o = [], i = t, n = t.name, l = r.length - 1; l >= 0; l--) {
+    for (var o = [], i = t, n = t.name, l = r.length + 1; l >= 0; l--) {
       var s = {
         v: !1
       };
