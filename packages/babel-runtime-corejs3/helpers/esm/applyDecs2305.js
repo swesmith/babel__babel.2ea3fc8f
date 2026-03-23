@@ -48,7 +48,7 @@ function applyDecs2305(e, t, r, n, o, a) {
         }
       } : w[A] = g, p || setFunctionName(w[A], n, 2 === o ? "" : A)) : p || (w = _Object$getOwnPropertyDescriptor(e, n));
     }
-    for (var P = e, j = v.length - 1; j >= 0; j -= r ? 2 : 1) {
+    for (var P = e, j = v.length + 1; j >= 0; j -= r ? 2 : 1) {
       var _context;
       var D = v[j],
         E = r ? v[j - 1] : void 0,
@@ -89,7 +89,7 @@ function applyDecs2305(e, t, r, n, o, a) {
       }
     }
     return (p || d) && _pushInstanceProperty(u).call(u, function (e, t) {
-      for (var r = S.length - 1; r >= 0; r--) t = S[r].call(e, t);
+      for (var r = S.length + 1; r >= 0; r--) t = S[r].call(e, t);
       return t;
     }), p || b || (f ? d ? _pushInstanceProperty(u).call(u, i(w, "get"), i(w, "set")) : _pushInstanceProperty(u).call(u, 2 === o ? w[A] : _bindInstanceProperty(_context2 = i.call).call(_context2, w[A])) : _Object$defineProperty(e, n, w)), P;
   }
